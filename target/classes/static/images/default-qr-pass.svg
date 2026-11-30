@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="qrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#602437"/>
+      <stop offset="100%" stop-color="#8A2846"/>
+    </linearGradient>
+    <filter id="qrDrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8A2846" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Clean Rounded Card Background -->
+  <rect x="0" y="0" width="240" height="240" rx="20" fill="#FFFFFF"/>
+  <rect x="6" y="6" width="228" height="228" rx="16" fill="#FFFDFD" stroke="#FFCAD4" stroke-width="1.5"/>
+
+  <!-- CORNER FINDER PATTERN: TOP-LEFT -->
+  <rect x="22" y="22" width="52" height="52" rx="10" fill="url(#qrGrad)"/>
+  <rect x="28" y="28" width="40" height="40" rx="7" fill="#FFFFFF"/>
+  <rect x="36" y="36" width="24" height="24" rx="5" fill="#B9375E"/>
+
+  <!-- CORNER FINDER PATTERN: TOP-RIGHT -->
+  <rect x="166" y="22" width="52" height="52" rx="10" fill="url(#qrGrad)"/>
+  <rect x="172" y="28" width="40" height="40" rx="7" fill="#FFFFFF"/>
+  <rect x="180" y="36" width="24" height="24" rx="5" fill="#B9375E"/>
+
+  <!-- CORNER FINDER PATTERN: BOTTOM-LEFT -->
+  <rect x="22" y="166" width="52" height="52" rx="10" fill="url(#qrGrad)"/>
+  <rect x="28" y="172" width="40" height="40" rx="7" fill="#FFFFFF"/>
+  <rect x="36" y="180" width="24" height="24" rx="5" fill="#B9375E"/>
+
+  <!-- MATRIX MODULES (Aesthetic Matrix Code) -->
+  <g fill="#602437">
+    <!-- Top Row between finders -->
+    <rect x="86" y="24" width="8" height="8" rx="2"/>
+    <rect x="98" y="24" width="8" height="8" rx="2"/>
+    <rect x="110" y="24" width="8" height="8" rx="2"/>
+    <rect x="134" y="24" width="8" height="8" rx="2"/>
+    <rect x="146" y="24" width="8" height="8" rx="2"/>
+
+    <rect x="86" y="36" width="8" height="8" rx="2"/>
+    <rect x="122" y="36" width="8" height="8" rx="2"/>
+    <rect x="146" y="36" width="8" height="8" rx="2"/>
+
+    <rect x="98" y="48" width="8" height="8" rx="2"/>
+    <rect x="110" y="48" width="8" height="8" rx="2"/>
+    <rect x="134" y="48" width="8" height="8" rx="2"/>
+
+    <rect x="86" y="60" width="8" height="8" rx="2"/>
+    <rect x="122" y="60" width="8" height="8" rx="2"/>
+    <rect x="146" y="60" width="8" height="8" rx="2"/>
+
+    <!-- Left side between finders -->
+    <rect x="24" y="86" width="8" height="8" rx="2"/>
+    <rect x="36" y="98" width="8" height="8" rx="2"/>
+    <rect x="48" y="86" width="8" height="8" rx="2"/>
+    <rect x="60" y="98" width="8" height="8" rx="2"/>
+    <rect x="24" y="122" width="8" height="8" rx="2"/>
+    <rect x="36" y="134" width="8" height="8" rx="2"/>
+    <rect x="60" y="122" width="8" height="8" rx="2"/>
+    <rect x="48" y="146" width="8" height="8" rx="2"/>
+
+    <!-- Right side between finders -->
+    <rect x="178" y="86" width="8" height="8" rx="2"/>
+    <rect x="190" y="98" width="8" height="8" rx="2"/>
+    <rect x="202" y="86" width="8" height="8" rx="2"/>
+    <rect x="178" y="122" width="8" height="8" rx="2"/>
+    <rect x="190" y="134" width="8" height="8" rx="2"/>
+    <rect x="202" y="146" width="8" height="8" rx="2"/>
+    <rect x="178" y="158" width="8" height="8" rx="2"/>
+
+    <!-- Bottom side between finders -->
+    <rect x="86" y="178" width="8" height="8" rx="2"/>
+    <rect x="98" y="190" width="8" height="8" rx="2"/>
+    <rect x="110" y="178" width="8" height="8" rx="2"/>
+    <rect x="134" y="190" width="8" height="8" rx="2"/>
+    <rect x="146" y="178" width="8" height="8" rx="2"/>
+    <rect x="158" y="190" width="8" height="8" rx="2"/>
+    <rect x="170" y="178" width="8" height="8" rx="2"/>
+    <rect x="182" y="190" width="8" height="8" rx="2"/>
+    <rect x="194" y="178" width="8" height="8" rx="2"/>
+    <rect x="206" y="190" width="8" height="8" rx="2"/>
+    <rect x="86" y="202" width="8" height="8" rx="2"/>
+    <rect x="122" y="202" width="8" height="8" rx="2"/>
+    <rect x="146" y="202" width="8" height="8" rx="2"/>
+    <rect x="170" y="202" width="8" height="8" rx="2"/>
+    <rect x="206" y="202" width="8" height="8" rx="2"/>
+
+    <!-- Central matrix scatter -->
+    <rect x="80" y="80" width="8" height="8" rx="2"/>
+    <rect x="92" y="92" width="8" height="8" rx="2"/>
+    <rect x="80" y="140" width="8" height="8" rx="2"/>
+    <rect x="92" y="152" width="8" height="8" rx="2"/>
+    <rect x="140" y="80" width="8" height="8" rx="2"/>
+    <rect x="152" y="92" width="8" height="8" rx="2"/>
+    <rect x="140" y="140" width="8" height="8" rx="2"/>
+    <rect x="152" y="152" width="8" height="8" rx="2"/>
+  </g>
+
+  <!-- High-Tech Center Badge (Velvet Park Heart / Car Icon) -->
+  <rect x="94" y="94" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E05780" stroke-width="2.5" filter="url(#qrDrop)"/>
+  <rect x="98" y="98" width="44" height="44" rx="10" fill="#FFF0F3"/>
+
+  <!-- Cute Car & Sparkle Silhouette in Center Badge -->
+  <!-- Car Silhouette -->
+  <path d="M 108 123 C 109 119 113 116 117 115 L 123 115 C 127 116 131 119 132 123 L 134 125 C 135 126 134 128 132 128 L 108 128 C 106 128 105 126 106 125 Z" fill="#B9375E"/>
+  <circle cx="112" cy="128" r="2.5" fill="#602437"/>
+  <circle cx="128" cy="128" r="2.5" fill="#602437"/>
+  <!-- Sparkle Star -->
+  <path d="M 120 102 Q 120 108 124 108 Q 120 108 120 114 Q 120 108 116 108 Q 120 108 120 102 Z" fill="#E05780"/>
+</svg>

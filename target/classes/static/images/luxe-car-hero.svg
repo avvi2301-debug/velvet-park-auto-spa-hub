@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <radialGradient id="dreamyGlow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#c084fc" stop-opacity="0.25"/>
+      <stop offset="85%" stop-color="#15102a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roseGoldBody" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="35%" stop-color="#fb7185"/>
+      <stop offset="70%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <linearGradient id="cabinGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#382252" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1a102c" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="starSparkle">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Velvet Night Background -->
+  <rect width="800" height="500" fill="#0d0a1b"/>
+  <!-- Ambient Dreamy Rose & Orchid Orb -->
+  <circle cx="400" cy="220" r="240" fill="url(#dreamyGlow)"/>
+
+  <!-- Elegant Floor Grid with Warm Shimmer -->
+  <g stroke="#f472b6" stroke-opacity="0.12" stroke-width="1.2">
+    <line x1="0" y1="410" x2="800" y2="410"/>
+    <line x1="0" y1="440" x2="800" y2="440"/>
+    <line x1="0" y1="475" x2="800" y2="475"/>
+    <line x1="400" y1="310" x2="60" y2="500"/>
+    <line x1="400" y1="310" x2="220" y2="500"/>
+    <line x1="400" y1="310" x2="400" y2="500"/>
+    <line x1="400" y1="310" x2="580" y2="500"/>
+    <line x1="400" y1="310" x2="740" y2="500"/>
+  </g>
+
+  <!-- Luxury Sleek Coupe Silhouette -->
+  <g transform="translate(180, 230)">
+    <!-- Shadow & Under-glow -->
+    <ellipse cx="220" cy="160" rx="210" ry="24" fill="#000000" opacity="0.6"/>
+    <ellipse cx="220" cy="160" rx="170" ry="14" fill="#f472b6" opacity="0.45" filter="url(#softGlow)"/>
+
+    <!-- Car Body in Rose Gold / Metallic Orchid -->
+    <path d="M 60 142 C 90 128 115 106 155 96 C 215 84 285 84 325 102 C 365 118 385 132 415 142 C 405 158 365 164 220 164 C 90 164 65 154 60 142 Z" fill="url(#roseGoldBody)"/>
+    <!-- Cabin Window with Rose Reflection -->
+    <path d="M 162 94 C 190 70 255 70 305 92 C 295 98 180 98 162 94 Z" fill="url(#cabinGlass)"/>
+    <!-- Sleek LED Lightbar in Warm Champagne / Rose -->
+    <line x1="58" y1="140" x2="145" y2="134" stroke="#fff1f2" stroke-width="3" filter="url(#softGlow)"/>
+    <polygon points="56,138 74,132 68,144" fill="#fff1f2" filter="url(#softGlow)"/>
+    <polygon points="412,140 392,134 396,146" fill="#fbcfe8" filter="url(#softGlow)"/>
+
+    <!-- Diamond Wheel Rims with Rose Gold Accents -->
+    <circle cx="120" cy="150" r="26" fill="#1e1333" stroke="#f472b6" stroke-width="3.5" filter="url(#softGlow)"/>
+    <circle cx="120" cy="150" r="9" fill="#fda4af"/>
+    <circle cx="340" cy="150" r="26" fill="#1e1333" stroke="#f472b6" stroke-width="3.5" filter="url(#softGlow)"/>
+    <circle cx="340" cy="150" r="9" fill="#fda4af"/>
+  </g>
+
+  <!-- Sparkling Jewelry Stars (Shine Effect) -->
+  <g fill="#ffffff" filter="url(#starSparkle)">
+    <!-- Star 1 -->
+    <polygon points="340,290 344,302 356,306 344,310 340,322 336,310 324,306 336,302"/>
+    <!-- Star 2 -->
+    <polygon points="510,320 513,328 522,330 513,333 510,342 507,333 498,330 507,328"/>
+    <!-- Star 3 -->
+    <polygon points="260,340 262,347 270,349 262,351 260,358 258,351 250,349 258,347"/>
+    <!-- Star 4 -->
+    <polygon points="620,295 622,300 628,302 622,304 620,310 618,304 612,302 618,300"/>
+  </g>
+
+  <!-- Chic Glassmorphic Badges -->
+  <g transform="translate(60, 70)">
+    <rect width="210" height="52" rx="16" fill="rgba(30, 20, 55, 0.75)" stroke="rgba(244, 114, 182, 0.4)" stroke-width="1.5" filter="url(#softGlow)"/>
+    <circle cx="30" cy="26" r="9" fill="#34d399" filter="url(#softGlow)"/>
+    <text x="50" y="22" fill="#e9d5ff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" letter-spacing="1">SAFEZONE BAY 🌸</text>
+    <text x="50" y="38" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800">A-01 • Near Elevator Lobby</text>
+  </g>
+
+  <g transform="translate(530, 70)">
+    <rect width="210" height="52" rx="16" fill="rgba(30, 20, 55, 0.75)" stroke="rgba(192, 132, 252, 0.4)" stroke-width="1.5" filter="url(#softGlow)"/>
+    <circle cx="30" cy="26" r="9" fill="#f472b6" filter="url(#softGlow)"/>
+    <text x="50" y="22" fill="#fbcfe8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" letter-spacing="1">AUTO-SPA PAMPERING ✨</text>
+    <text x="50" y="38" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800">Rose Foam &amp; Ceramic Gloss</text>
+  </g>
+</svg>

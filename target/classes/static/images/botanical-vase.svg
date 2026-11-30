@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="leafGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E05780"/>
+      <stop offset="100%" stop-color="#8A2846"/>
+    </linearGradient>
+    <linearGradient id="leafGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCAD4"/>
+      <stop offset="100%" stop-color="#E05780"/>
+    </linearGradient>
+    <linearGradient id="vaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFCAD4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stems -->
+  <path d="M 120 200 Q 110 140 70 80" fill="none" stroke="#8A2846" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 120 200 Q 120 130 120 50" fill="none" stroke="#8A2846" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 120 200 Q 130 140 170 90" fill="none" stroke="#8A2846" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Left Leaves -->
+  <path d="M 100 160 C 80 155 70 140 75 130 C 85 135 95 145 100 160 Z" fill="url(#leafGrad1)"/>
+  <path d="M 85 130 C 65 125 55 110 60 100 C 70 105 80 115 85 130 Z" fill="url(#leafGrad2)"/>
+  <path d="M 70 80 C 50 75 45 60 55 50 C 65 55 72 68 70 80 Z" fill="url(#leafGrad1)"/>
+
+  <!-- Center Leaves -->
+  <path d="M 120 150 C 135 140 145 125 140 115 C 130 120 125 135 120 150 Z" fill="url(#leafGrad2)"/>
+  <path d="M 120 110 C 105 100 95 85 100 75 C 110 80 115 95 120 110 Z" fill="url(#leafGrad1)"/>
+  <path d="M 120 50 C 110 35 120 20 130 30 C 135 40 130 45 120 50 Z" fill="url(#leafGrad2)"/>
+
+  <!-- Right Leaves -->
+  <path d="M 135 165 C 155 160 165 145 160 135 C 150 140 140 150 135 165 Z" fill="url(#leafGrad1)"/>
+  <path d="M 150 135 C 170 130 180 115 175 105 C 165 110 155 120 150 135 Z" fill="url(#leafGrad2)"/>
+  <path d="M 170 90 C 190 85 195 70 185 60 C 175 65 168 78 170 90 Z" fill="url(#leafGrad1)"/>
+
+  <!-- Aesthetic Ceramic Vase -->
+  <path d="M 105 180 C 105 175 135 175 135 180 L 132 190 C 145 198 155 215 150 240 C 146 258 94 258 90 240 C 85 215 95 198 108 190 Z" fill="url(#vaseGrad)" stroke="#E05780" stroke-width="2"/>
+  <ellipse cx="120" cy="180" rx="15" ry="3" fill="#8A2846"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="100%" height="100%">
+  <defs>
+    <linearGradient id="luxeEvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <filter id="electricGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="260" rx="20" fill="#150f28"/>
+  <circle cx="200" cy="115" r="75" fill="#3b1d60" opacity="0.3"/>
+  <circle cx="200" cy="115" r="62" fill="none" stroke="#c084fc" stroke-width="3" stroke-dasharray="12,8" filter="url(#electricGlow)"/>
+
+  <!-- Energy Bolt with Gradient Flow -->
+  <polygon points="208,55 168,120 200,120 188,175 232,105 200,105" fill="url(#luxeEvGrad)" filter="url(#electricGlow)"/>
+
+  <!-- Fast Charging Pill Tag -->
+  <rect x="140" y="185" width="120" height="26" rx="13" fill="url(#luxeEvGrad)"/>
+  <text x="200" y="203" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="900" letter-spacing="1">RAPID EV 50kW</text>
+
+  <text x="200" y="235" text-anchor="middle" fill="#7dd3fc" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800" letter-spacing="1">ECO RAPID CHARGE &amp; HEALTH CHECK</text>
+</svg>

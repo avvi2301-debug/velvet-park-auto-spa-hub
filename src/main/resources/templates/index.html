@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Park &amp; Auto-Spa — Smart Urban Parking &amp; Luxury Vehicle Care</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheets (v3.0 Cache Busting) -->
+    <link rel="stylesheet" href="/css/styles.css?v=3.0">
+    <link rel="stylesheet" href="/css/transitions.css?v=3.0">
+</head>
+<body>
+
+<div class="app-wrapper">
+
+    <!-- ===================================================================
+         LEFT SIDEBAR (Deep Plum #602437, inspired by Reference UI)
+         =================================================================== -->
+    <aside class="app-sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+            <div class="brand-icon-circle">✨</div>
+            <div class="brand-title-group">
+                <h2>Velvet Park</h2>
+                <span>Auto-Spa &amp; Concierge</span>
+            </div>
+        </div>
+
+        <!-- Navigation Items -->
+        <nav class="sidebar-nav">
+            <button class="nav-item-btn active" data-tab="overview-tab">
+                <span class="nav-icon">🌸</span>
+                <span>System Overview</span>
+            </button>
+            <button class="nav-item-btn" data-tab="booking-tab">
+                <span class="nav-icon">💖</span>
+                <span>Book Spot &amp; Spa</span>
+            </button>
+            <button class="nav-item-btn" data-tab="map-tab">
+                <span class="nav-icon">🗺️</span>
+                <span>SafeZone Floor Map</span>
+            </button>
+            <button class="nav-item-btn" data-tab="simulator-tab">
+                <span class="nav-icon">📷</span>
+                <span>Smart Gate &amp; ANPR</span>
+            </button>
+            <button class="nav-item-btn" data-tab="studio-tab">
+                <span class="nav-icon">✨</span>
+                <span>Luxe Car Studio</span>
+            </button>
+            <button class="nav-item-btn" data-tab="manager-tab">
+                <span class="nav-icon">👑</span>
+                <span>Manager Console</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Footer with Botanical Vase Illustration -->
+        <div class="sidebar-footer">
+            <div class="sidebar-plant-art">
+                <img src="/images/botanical-vase.svg" alt="Aesthetic Botanical Art">
+            </div>
+            <div class="sidebar-safezone-chip">
+                <span>🛡️ SafeZone Concierge 24/7</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================
+         MAIN VIEW CONTAINER
+         =================================================================== -->
+    <main class="app-main">
+
+        <!-- Top Bar -->
+        <header class="app-topbar">
+            <div class="search-bar-wrapper">
+                <span style="color: var(--berry-rose); font-size: 1rem;">🔍</span>
+                <input type="text" placeholder="Search bays, vehicle plates, auto-spa packages...">
+            </div>
+
+            <div class="topbar-actions">
+                <div class="safezone-status-badge">
+                    <div class="status-dot-green"></div>
+                    <span>SafeZone Verified Active</span>
+                </div>
+                <div class="concierge-chip" onclick="switchTab('studio-tab')">
+                    <img src="/images/user-luxury-bmw.png?v=3.0" alt="VIP Concierge" class="concierge-avatar-img">
+                    <span>VIP Concierge</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="page-content-container">
+
+            <!-- ===============================================================
+                 TAB 1: SYSTEM OVERVIEW & ABOUT (LOOKS LIKE REFERENCE PROFILE UI)
+                 =============================================================== -->
+            <section id="overview-tab" class="tab-pane active">
+                
+                <!-- System Profile & Identity Card (Matching Reference Card) -->
+                <div class="overview-hero-card">
+                    <div class="overview-avatar-circle" title="Velvet VIP Certified Auto-Spa &amp; Smart Park Hub">
+                        <img src="/images/user-luxury-bmw.png?v=3.0" alt="Velvet VIP Luxury Automotive Concierge">
+                        <span class="avatar-badge-star">✨ VIP</span>
+                    </div>
+                    <div class="overview-info-block">
+                        <h2>Velvet Park &amp; Auto-Spa Hub</h2>
+                        <p class="overview-tagline">
+                            Smart Reservation Parking Engine combined with Scheduled Luxury Vehicle Pampering.
+                        </p>
+                        <div class="overview-meta-chips">
+                            <div class="meta-chip">
+                                <span>📍</span>
+                                <span>Metropolitan Terminal Plaza</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span>🛡️</span>
+                                <span>Certified SafeZone Security (24/7 CCTV &amp; Glass Elevator)</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span>⚡</span>
+                                <span>Nearest-Bay Best-Fit Algorithm</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span>💳</span>
+                                <span>Fastag &amp; Digital Auto-Settlement</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" onclick="switchTab('booking-tab')" class="btn-reserve-raspberry" style="width: auto; padding: 12px 24px; font-size: 0.92rem;">
+                            <span>💖 Quick Reserve Bay</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2-Column Dashboard Grid (Like Reference UI) -->
+                <div class="overview-dashboard-grid">
+                    
+                    <!-- Left: System Pillars & Milestones Timeline -->
+                    <div class="milestones-timeline-card">
+                        <div class="card-section-title">
+                            <span>How the System Works</span>
+                            <span style="font-size: 0.78rem; color: var(--rose-pink); font-weight: 700;">4-STEP WORKFLOW</span>
+                        </div>
+
+                        <div class="milestones-list">
+                            <div class="milestone-item">
+                                <div class="milestone-icon-box">🚗</div>
+                                <div class="milestone-text">
+                                    <h4>Step 1: Slot Search &amp; Vehicle Select</h4>
+                                    <p>Driver selects vehicle dimension (2W, 4W, EV) and desired duration window.</p>
+                                </div>
+                                <span class="milestone-pill">Active</span>
+                            </div>
+
+                            <div class="milestone-item">
+                                <div class="milestone-icon-box">🌸</div>
+                                <div class="milestone-text">
+                                    <h4>Step 2: Dual-Utility Auto-Spa Care</h4>
+                                    <p>Optionally add rose foam wash, ceramic gloss, or cabin aromatherapy during stay.</p>
+                                </div>
+                                <span class="milestone-pill">Available</span>
+                            </div>
+
+                            <div class="milestone-item">
+                                <div class="milestone-icon-box">⚡</div>
+                                <div class="milestone-text">
+                                    <h4>Step 3: Best-Fit Lock &amp; Digital QR Pass</h4>
+                                    <p>Algorithm locks the bay nearest to the glass elevator and issues scannable QR ticket.</p>
+                                </div>
+                                <span class="milestone-pill">Thread-Safe</span>
+                            </div>
+
+                            <div class="milestone-item">
+                                <div class="milestone-icon-box">🧾</div>
+                                <div class="milestone-text">
+                                    <h4>Step 4: Automated Gate Check-Out &amp; Bill</h4>
+                                    <p>ANPR camera validates stay, calculates overstay penalties (if any), and issues invoice.</p>
+                                </div>
+                                <span class="milestone-pill in-progress">Dynamic Fee</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Payment Information & VIP Status -->
+                    <div class="payment-and-vip-col">
+                        <!-- Payment Methods Card (Exactly like Reference Image) -->
+                        <div class="payment-methods-card">
+                            <div class="card-section-title">
+                                <span>Accepted Payment Methods</span>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                Automated contactless gate billing with encrypted one-tap settlement:
+                            </p>
+                            <div class="payment-logos-row">
+                                <div class="payment-badge">💳 Fastag</div>
+                                <div class="payment-badge">💳 Visa</div>
+                                <div class="payment-badge">💳 Mastercard</div>
+                                <div class="payment-badge">💳 Apple Pay</div>
+                                <div class="payment-badge">💳 UPI / Digital</div>
+                            </div>
+                        </div>
+
+                        <!-- VIP Membership Card Banner -->
+                        <div class="vip-card-banner">
+                            <h3>👑 Velvet Platinum Concierge</h3>
+                            <p>
+                                Guaranteed SafeZone bay reservation within 10 meters of elevator lobbies and priority auto-spa slots.
+                            </p>
+                            <button type="button" onclick="switchTab('booking-tab')" class="btn-reserve-raspberry" style="width: 100%; padding: 12px; font-size: 0.88rem; background: #FFFFFF; color: var(--plum-deep); box-shadow: none;">
+                                ✨ Book My SafeZone Spot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry Stats Row -->
+                <div class="stats-cards-row">
+                    <div class="stat-box">
+                        <div class="stat-box-title">Total Smart Bays</div>
+                        <div class="stat-box-val" id="stat-total-slots">21</div>
+                        <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">Ground &amp; Level 2 Zones</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-title">Available Bays</div>
+                        <div class="stat-box-val" id="stat-available" style="color: #10B981;">19</div>
+                        <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">Ready for immediate allocation</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-title">Occupied / Locked</div>
+                        <div class="stat-box-val" id="stat-occupied" style="color: var(--rose-pink);">2</div>
+                        <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">Vehicles parked inside</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-title">Active Auto-Spas</div>
+                        <div class="stat-box-val" id="stat-services" style="color: var(--raspberry);">1</div>
+                        <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">Foam &amp; interior treatments</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ===============================================================
+                 TAB 2: BOOK SPOT & SPA (CLEAN LIGHT FORM WIZARD)
+                 =============================================================== -->
+            <section id="booking-tab" class="tab-pane">
+                <div class="booking-two-col">
+                    <div class="card-white">
+                        <div class="card-section-title">
+                            <span>💖 Reserve SafeZone Bay &amp; Auto-Spa</span>
+                            <span class="milestone-pill">NEAREST-BAY ALGORITHM</span>
+                        </div>
+
+                        <form id="booking-form">
+                            <!-- Vehicle Category Cards -->
+                            <label class="form-label" style="margin-bottom: 10px; display: block;">1. Select Vehicle Dimension &amp; Category</label>
+                            <div class="vehicle-selector-grid">
+                                <div class="vehicle-card" data-type="TWO_WHEELER">
+                                    <span class="veh-icon">🏍️</span>
+                                    <div class="veh-name">Two Wheeler</div>
+                                    <div class="veh-rate">₹2.00 / hr</div>
+                                </div>
+                                <div class="vehicle-card selected" data-type="FOUR_WHEELER_SEDAN">
+                                    <span class="veh-icon">🚗</span>
+                                    <div class="veh-name">4W Sedan</div>
+                                    <div class="veh-rate">₹4.00 / hr</div>
+                                </div>
+                                <div class="vehicle-card" data-type="FOUR_WHEELER_SUV">
+                                    <span class="veh-icon">🚙</span>
+                                    <div class="veh-name">4W SUV</div>
+                                    <div class="veh-rate">₹5.50 / hr</div>
+                                </div>
+                                <div class="vehicle-card" data-type="ELECTRIC_VEHICLE">
+                                    <span class="veh-icon">⚡</span>
+                                    <div class="veh-name">Electric (EV)</div>
+                                    <div class="veh-rate">₹4.50 / hr</div>
+                                </div>
+                            </div>
+
+                            <!-- Input Form -->
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">License Plate Number *</label>
+                                    <input type="text" id="vehicle-plate" class="form-input" placeholder="e.g. MH-12-AB-1234" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Driver Full Name</label>
+                                    <input type="text" id="driver-name" class="form-input" placeholder="e.g. Ananya Sharma" value="Ananya Sharma">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Preferred Destination Gate</label>
+                                    <select id="preferred-gate" class="form-select">
+                                        <option value="Gate A">Gate A (North Entry - 🌸 Glass Elevator &amp; SafeZone)</option>
+                                        <option value="Gate B">Gate B (South Entry - ✨ VIP Detailing Salon)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Duration Window: <span id="duration-display" style="color: var(--raspberry); font-weight: 800;">2.0 hrs</span>
+                                    </label>
+                                    <input type="range" id="duration-hours" min="1" max="10" step="0.5" value="2" style="accent-color: var(--raspberry); margin-top: 10px;">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Contact Phone</label>
+                                    <input type="text" id="driver-phone" class="form-input" placeholder="+91 98765 43210" value="+91 98765 43210">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email for Digital Receipt</label>
+                                    <input type="email" id="driver-email" class="form-input" placeholder="ananya@example.com" value="ananya@example.com">
+                                </div>
+                            </div>
+
+                            <!-- Auto-Spa Catalog -->
+                            <div style="margin-top: 28px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                                    <label class="form-label" style="font-size: 0.95rem;">2. Add Luxury Auto-Spa Care (Dual-Utility)</label>
+                                    <span style="font-size: 0.74rem; color: var(--rose-pink); font-weight: 700;">Serviced safely during your stay</span>
+                                </div>
+                                <div id="services-catalog-container" class="services-catalog">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btn-submit-booking" class="btn-reserve-raspberry" style="margin-top: 10px;">
+                                <span>💖 Reserve SafeZone Bay &amp; Issue QR Pass</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Sticky Quotation -->
+                    <div class="summary-quote-card">
+                        <div class="card-section-title">
+                            <span>Live Dynamic Quote</span>
+                            <span style="font-size: 0.72rem; color: var(--raspberry); font-family: var(--font-mono); font-weight: 800;">JAVA ENGINE</span>
+                        </div>
+
+                        <div class="summary-rows">
+                            <div class="summary-row">
+                                <span>Best-Fit Assigned Bay</span>
+                                <span class="val" id="summary-assigned-slot" style="color: var(--raspberry);">Evaluating...</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Base Parking Fee</span>
+                                <span class="val" id="summary-parking-fee">₹8.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Selected Auto-Spa</span>
+                                <span class="val" id="summary-services-fee">₹0.00</span>
+                            </div>
+                            <div id="summary-peak-notice" style="display: none; font-size: 0.75rem; color: #854D0E; background: #FEF08A; padding: 6px 10px; border-radius: 6px; font-weight: 700;"></div>
+                            <div class="summary-row">
+                                <span>GST / Sales Tax (18%)</span>
+                                <span class="val" id="summary-tax">₹1.44</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>ESTIMATED TOTAL</span>
+                                <span class="val" id="summary-grand-total">₹9.44</span>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--bg-card-subtle); border-radius: 14px; padding: 16px; margin-top: 18px; font-size: 0.76rem; color: var(--text-body); border: 1px solid var(--border-blush);">
+                            <strong style="color: var(--berry-rose);">🛡️ SafeZone Guarantee:</strong>
+                            Assigned bays are situated under high-illumination LEDs within direct view of 24/7 CCTV surveillance and glass lobby elevator doors.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===============================================================
+                 TAB 3: SAFEZONE FLOOR MAP (CLEAN LIGHT DIGITAL TWIN)
+                 =============================================================== -->
+            <section id="map-tab" class="tab-pane">
+                <div class="card-white">
+                    <div class="card-section-title">
+                        <div>
+                            <h2><span>🗺️</span> SafeZone Digital Twin Floor Grid</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                                Real-time bay occupancy, elevator walking distances, and EV fast-charging salon bays.
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700;">
+                                <div style="width: 12px; height: 12px; background: #10B981; border-radius: 3px;"></div>
+                                <span>Available</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700;">
+                                <div style="width: 12px; height: 12px; background: var(--rose-pink); border-radius: 3px;"></div>
+                                <span>Locked</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700;">
+                                <div style="width: 12px; height: 12px; background: var(--plum-deep); border-radius: 3px;"></div>
+                                <span>Occupied</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="floor-map-grid" class="floor-grid" style="margin-top: 20px;">
+                        <!-- Dynamically populated slots -->
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===============================================================
+                 TAB 4: SMART GATE & ANPR (CAMERA SIMULATOR & SETTLEMENT)
+                 =============================================================== -->
+            <section id="simulator-tab" class="tab-pane">
+                <div class="card-white" style="margin-bottom: 28px;">
+                    <div class="card-section-title">
+                        <h2><span>📷</span> Smart Gate &amp; ANPR Camera Simulation</h2>
+                        <span class="milestone-pill" id="gate-barrier-status">BARRIER: CLOSED</span>
+                    </div>
+
+                    <div class="simulator-two-col">
+                        <div>
+                            <div style="position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border-light);">
+                                <img src="/images/anpr-scanner.svg" alt="ANPR Scanner HUD" style="width: 100%; display: block;">
+                                <div id="anpr-laser-beam" style="position: absolute; top: 40%; left: 10%; right: 10%; height: 2px; background: var(--raspberry); box-shadow: 0 0 14px var(--raspberry); opacity: 0;"></div>
+                            </div>
+
+                            <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                                <span style="font-size: 0.8rem; color: var(--text-muted); align-self: center;">Quick Test Plates:</span>
+                                <button type="button" class="btn-quick-plate" data-plate="MH-12-EV-9999" style="background: var(--bg-card-subtle); border: 1px solid var(--border-light); color: var(--plum-deep); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 700;">
+                                    MH-12-EV-9999 (Active EV)
+                                </button>
+                                <button type="button" class="btn-quick-plate" data-plate="MH-14-AB-3421" style="background: var(--bg-card-subtle); border: 1px solid var(--border-light); color: var(--plum-deep); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 700;">
+                                    MH-14-AB-3421 (Sedan)
+                                </button>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Simulated License Plate</label>
+                                    <input type="text" id="anpr-plate-input" class="form-input" value="MH-12-EV-9999">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Gate Location</label>
+                                    <select id="anpr-gate-select" class="form-select">
+                                        <option value="Gate A">Gate A (North Entry - 🌸 Glass Elevator)</option>
+                                        <option value="Gate B">Gate B (South Exit - ✨ VIP Detailing)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Gate Direction</label>
+                                    <select id="anpr-direction-select" class="form-select">
+                                        <option value="ENTRY">ENTRY (Check-In &amp; Barrier Lift)</option>
+                                        <option value="EXIT">EXIT (Check-Out &amp; Settlement)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="justify-content: flex-end;">
+                                    <button type="button" id="btn-anpr-scan" class="btn-reserve-raspberry" style="margin-top: auto; padding: 12px 18px;">
+                                        Trigger ANPR Camera Scan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="terminal-box-light">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-light); font-size: 0.8rem; font-weight: 800; color: var(--plum-deep);">
+                                <span>IoT EDGE TERMINAL • SCANNER LOGS</span>
+                                <span style="color: #10B981;">ONLINE</span>
+                            </div>
+                            <div class="terminal-screen-light" id="anpr-terminal-log">
+                                <div>[SYSTEM] ANPR Neural OCR Engine Initialized. Listening on 60 FPS Camera feed...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overstay & Check-out Simulation Card -->
+                <div class="card-white">
+                    <div class="card-section-title">
+                        <h2><span>🧾</span> Check-Out Settlement &amp; Dynamic Penalty Engine</h2>
+                        <span class="milestone-pill">OVERSTAY VERIFICATION</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Reservation Code</label>
+                            <input type="text" id="checkout-res-code" class="form-input" placeholder="e.g. RES-892147">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Simulate Overstay: <span id="overstay-slider-val" style="color: var(--raspberry); font-weight: 800;">0 mins</span>
+                            </label>
+                            <input type="range" id="overstay-slider" min="0" max="120" step="15" value="0" style="accent-color: var(--raspberry); margin-top: 10px;">
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="button" id="btn-process-checkout" class="btn-reserve-raspberry">
+                                Generate Final Bill &amp; Check-Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="receipt-container" style="display: none;"></div>
+                </div>
+            </section>
+
+
+            <!-- ===============================================================
+                 TAB 5: LUXE CAR STUDIO (CAR CUSTOMIZER & AROMATHERAPY)
+                 =============================================================== -->
+            <section id="studio-tab" class="tab-pane">
+                <div class="studio-grid">
+                    <!-- Left: Interactive Car Finish Studio -->
+                    <div class="card-white" style="text-align: center;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; text-align: left;">
+                            <div>
+                                <span class="milestone-pill" style="margin-bottom: 6px; display: inline-block;">INTERACTIVE STUDIO ✨</span>
+                                <h2>Custom Spa Finish &amp; Gleam Visualizer</h2>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; background: var(--bg-card-subtle); padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border-blush);">
+                                <label for="toggle-spa-gleam" style="font-size: 0.8rem; font-weight: 800; color: var(--plum-deep); cursor: pointer;">Ceramic Gleam:</label>
+                                <input type="checkbox" id="toggle-spa-gleam" checked style="accent-color: var(--raspberry); width: 18px; height: 18px; cursor: pointer;">
+                            </div>
+                        </div>
+
+                        <!-- Interactive SVG Car Rendering -->
+                        <div style="position: relative; max-width: 520px; margin: 0 auto 24px auto;">
+                            <svg viewBox="0 0 500 280" width="100%" height="auto">
+                                <defs>
+                                    <filter id="studioFilter"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                </defs>
+                                <ellipse cx="250" cy="220" rx="180" ry="18" id="studio-car-glow" fill="#E05780" opacity="0.3"/>
+                                <ellipse cx="250" cy="220" rx="200" ry="24" fill="#E2D9DD" opacity="0.6"/>
+                                <path id="studio-car-body" d="M 60 190 C 100 170, 130 140, 180 130 C 260 115, 340 115, 380 135 C 420 155, 440 170, 460 185 C 450 210, 400 220, 250 220 C 100 220, 70 205, 60 190 Z" fill="#E05780" style="transition: all 0.4s ease;"/>
+                                <path d="M 185 128 C 220 95, 300 95, 355 125 C 340 135, 210 135, 185 128 Z" fill="#602437" opacity="0.85"/>
+                                <circle cx="130" cy="205" r="32" fill="#2B1820" stroke="#FFCAD4" stroke-width="4"/>
+                                <circle cx="130" cy="205" r="12" fill="#E05780"/>
+                                <circle cx="390" cy="205" r="32" fill="#2B1820" stroke="#FFCAD4" stroke-width="4"/>
+                                <circle cx="390" cy="205" r="12" fill="#E05780"/>
+                                <g id="studio-car-sparkles" fill="#FFFFFF" filter="url(#studioFilter)" style="transition: opacity 0.4s ease; opacity: 1;">
+                                    <polygon points="260,150 263,160 273,163 263,166 260,176 257,166 247,163 257,160"/>
+                                    <polygon points="340,140 342,147 349,149 342,151 340,158 338,151 331,149 338,147"/>
+                                    <polygon points="170,165 172,170 177,172 172,174 170,179 168,174 163,172 168,170"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Color Swatches -->
+                        <div style="background: var(--bg-card-subtle); border-radius: 16px; padding: 16px; border: 1px solid var(--border-blush); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                            <div>
+                                <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Paint Finish:</span>
+                                <div id="studio-color-name" style="font-size: 0.95rem; font-weight: 800; color: var(--berry-rose);">Rose Quartz Metallic</div>
+                            </div>
+                            <div style="display: flex; gap: 12px;">
+                                <div class="studio-color-pill active" data-color="#E05780" data-name="Rose Quartz Metallic" style="background: #E05780;" title="Rose Quartz Metallic"></div>
+                                <div class="studio-color-pill" data-color="#B9375E" data-name="Raspberry Silk" style="background: #B9375E;" title="Raspberry Silk"></div>
+                                <div class="studio-color-pill" data-color="#602437" data-name="Midnight Velvet Plum" style="background: #602437;" title="Midnight Velvet Plum"></div>
+                                <div class="studio-color-pill" data-color="#FFCAD4" data-name="Soft Blush Pearl" style="background: #FFCAD4;" title="Soft Blush Pearl"></div>
+                                <div class="studio-color-pill" data-color="#F8FAFC" data-name="Iridescent Crystal White" style="background: #F8FAFC;" title="Iridescent Crystal White"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Aromatherapy & VIP Concierge Perks -->
+                    <div class="card-white">
+                        <div class="card-section-title">
+                            <span>🌸 Bespoke Cabin Aromatherapy</span>
+                            <span class="milestone-pill">VIP SIGNATURE</span>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                            Infuse your vehicle's cabin with soothing botanical mists during parking:
+                        </p>
+
+                        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                            <div class="service-card scent-option-card selected" data-scent="French Damask Rose &amp; Warm Vanilla" style="padding: 16px; cursor: pointer;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="font-size: 0.95rem; color: var(--plum-deep);">🌹 French Damask Rose &amp; Vanilla</h4>
+                                        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Delicate floral sweetness &amp; allergen neutralizing steam</p>
+                                    </div>
+                                    <span style="font-weight: 900; color: var(--raspberry); font-family: var(--font-mono);">₹22.00</span>
+                                </div>
+                            </div>
+
+                            <div class="service-card scent-option-card" data-scent="Calming Lavender &amp; White Tea Mist" style="padding: 16px; cursor: pointer;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="font-size: 0.95rem; color: var(--plum-deep);">🌿 Lavender &amp; White Tea Steam</h4>
+                                        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Relaxing herbal notes for a calming drive home</p>
+                                    </div>
+                                    <span style="font-weight: 900; color: var(--raspberry); font-family: var(--font-mono);">₹22.00</span>
+                                </div>
+                            </div>
+
+                            <div class="service-card scent-option-card" data-scent="Citrus Blossom &amp; Amber Glow" style="padding: 16px; cursor: pointer;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="font-size: 0.95rem; color: var(--plum-deep);">🍊 Citrus Blossom &amp; Amber</h4>
+                                        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Refreshing Italian bergamot &amp; clean sunlit amber</p>
+                                    </div>
+                                    <span style="font-weight: 900; color: var(--raspberry); font-family: var(--font-mono);">₹22.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="quickBookSafeZoneBay()" class="btn-reserve-raspberry">
+                            🌸 Quick-Filter SafeZone Bay A-01
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 TAB 6: MANAGER CONSOLE & LIVE DATABASE DESK
+                 =============================================================== -->
+            <section id="manager-tab" class="tab-pane">
+                <div class="portal-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
+                    <div>
+                        <span class="milestone-pill">👑 EXECUTIVE MANAGER CONSOLE &amp; MYSQL DESK</span>
+                        <h2>Manager Command Center &amp; Live Database Registry</h2>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">
+                            Full system administrative control: Live MySQL database inspection, override bay statuses, release locks, and audit customer revenue.
+                        </p>
+                    </div>
+                    <div id="mgr-auth-badge-area">
+                        <span class="status-pill status-pill-reserved" style="padding: 6px 12px; font-size: 0.78rem;">
+                            🔒 Console Locked
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Manager Executive Security Lock Screen -->
+                <div id="manager-lock-screen" class="manager-lock-wrapper">
+                    <div class="manager-lock-card">
+                        <div class="manager-lock-icon-wrap">
+                            <div class="manager-lock-icon">🔒</div>
+                        </div>
+                        <div class="manager-lock-badge">EXECUTIVE CLEARANCE REQUIRED</div>
+                        <h3 class="manager-lock-title">Manager Access Control</h3>
+                        <p class="manager-lock-subtitle">
+                            Administrative clearance is required to view live MySQL registries, execute bay overrides, and inspect customer transactions.
+                        </p>
+                        
+                        <div class="manager-lock-form">
+                            <label for="mgr-security-pin" class="manager-lock-label">Enter Security Passcode</label>
+                            <div class="manager-pin-group">
+                                <input type="password" id="mgr-security-pin" class="manager-pin-input" placeholder="•••• Enter Passcode (2023)" maxlength="10" autocomplete="off" onkeydown="if(event.key==='Enter') verifyManagerPassword()">
+                                <button type="button" id="btn-mgr-unlock" onclick="verifyManagerPassword()" class="btn-unlock-manager">
+                                    <span>🔓 Authenticate &amp; Access Registry</span>
+                                </button>
+                            </div>
+                            <div id="mgr-lock-error" class="manager-lock-error" style="display: none;"></div>
+                        </div>
+
+                        <div class="manager-lock-footer-info">
+                            <div class="lock-shield-bullet">
+                                <span>🛡️</span>
+                                <span>Auto-Locks When Switching Portals • 256-Bit Passcode Protected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlocked Content (Visible only after entering 2023) -->
+                <div id="manager-console-content" style="display: none;">
+                    <!-- Manager KPI Cards -->
+                    <div class="manager-kpi-grid">
+                        <div class="manager-kpi-card">
+                            <div class="manager-kpi-icon">🅿️</div>
+                            <div>
+                                <div class="manager-kpi-val" id="mgr-kpi-total">21</div>
+                                <div class="manager-kpi-label">Total Bays In Registry</div>
+                            </div>
+                        </div>
+                        <div class="manager-kpi-card">
+                            <div class="manager-kpi-icon" style="color: #10B981;">✨</div>
+                            <div>
+                                <div class="manager-kpi-val" id="mgr-kpi-avail" style="color: #10B981;">21</div>
+                                <div class="manager-kpi-label">Bays Available Now</div>
+                            </div>
+                        </div>
+                        <div class="manager-kpi-card">
+                            <div class="manager-kpi-icon" style="color: var(--raspberry);">🔒</div>
+                            <div>
+                                <div class="manager-kpi-val" id="mgr-kpi-occ" style="color: var(--raspberry);">0</div>
+                                <div class="manager-kpi-label">Occupied / Reserved</div>
+                            </div>
+                        </div>
+                        <div class="manager-kpi-card">
+                            <div class="manager-kpi-icon" style="color: #D97706;">🔧</div>
+                            <div>
+                                <div class="manager-kpi-val" id="mgr-kpi-maint" style="color: #D97706;">0</div>
+                                <div class="manager-kpi-label">Under Maintenance</div>
+                            </div>
+                        </div>
+                        <div class="manager-kpi-card">
+                            <div class="manager-kpi-icon" style="color: var(--berry-rose);">💎</div>
+                            <div>
+                                <div class="manager-kpi-val" id="mgr-kpi-rev" style="color: var(--berry-rose);">₹0.00</div>
+                                <div class="manager-kpi-label">Total Booking Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manager Master Actions Strip -->
+                    <div class="admin-card-section" style="background: linear-gradient(135deg, #FFF8FA 0%, #FFFFFF 100%); border: 1.5px solid var(--rose-pink);">
+                        <div class="admin-card-header">
+                            <div>
+                                <h3 style="font-size: 1.15rem; color: var(--berry-rose); margin: 0;">⚡ Master Administrative Commands</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">Execute live operational updates directly to the MySQL database tables.</p>
+                            </div>
+                            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+                                <button type="button" id="btn-manager-reset-all" class="btn-reserve-raspberry" style="width: auto; padding: 12px 24px; font-size: 0.88rem;">
+                                    <span>🟢 Free Up / Reset All 21 Bays to Available</span>
+                                </button>
+                                <button type="button" id="btn-manager-refresh" class="btn-sync-database-popping" style="width: auto; padding: 12px 24px; font-size: 0.88rem;">
+                                    <span id="btn-manager-refresh-icon">🔄</span> <span>Sync Database Live Data</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="mgr-sync-feedback-banner" style="display: none; margin-top: 14px; padding: 12px 18px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; background: #ECFDF5; color: #065F46; border: 1.5px solid #A7F3D0; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);">
+                            <span id="mgr-sync-feedback-text">✅ Live Database Synchronized with MySQL 8.0</span>
+                            <span style="font-size: 0.75rem; color: #047857; font-family: var(--font-mono);">MySQL Port 3306 • smart_parking_db</span>
+                        </div>
+                    </div>
+
+                <!-- Table 1: Live MySQL Parking Slots Registry -->
+                <div class="admin-card-section">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3 style="font-size: 1.15rem; color: var(--plum-deep); margin: 0;">
+                                <span>📋 Table: <code style="font-family: var(--font-mono); color: var(--berry-rose);">parking_slots</code></span>
+                                <span style="font-size: 0.75rem; background: var(--bg-card-subtle); padding: 3px 8px; border-radius: 6px; margin-left: 8px;">MySQL 8.0 Live Entity</span>
+                            </h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">
+                                Manage real-time availability, lock status, and maintenance overrides for all 21 parking bays.
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div class="sync-status-badge">
+                                <span class="status-dot-green"></span>
+                                <span>Live Synced with MySQL 8.0</span>
+                                <span id="mgr-slots-sync-time" style="color: var(--text-muted); font-size: 0.72rem; font-weight: 500;">• Just now</span>
+                            </div>
+                            <button type="button" id="btn-sync-slots-sub" onclick="loadManagerSlotsTable(true)" class="btn-table-action btn-table-available" style="padding: 6px 14px; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 4px;">
+                                <span id="btn-sync-slots-sub-icon">🔄</span> <span>Sync Bays Now</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Bay Code</th>
+                                    <th>Zone</th>
+                                    <th>Floor</th>
+                                    <th>Vehicle Class</th>
+                                    <th>Rate</th>
+                                    <th>To Gate A</th>
+                                    <th>Live Status</th>
+                                    <th>Manager Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manager-slots-tbody">
+                                <!-- Populated dynamically by manager-console.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: Live MySQL Customer Reservations Registry -->
+                <div class="admin-card-section">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3 style="font-size: 1.15rem; color: var(--plum-deep); margin: 0;">
+                                <span>📑 Table: <code style="font-family: var(--font-mono); color: var(--berry-rose);">reservations</code></span>
+                                <span style="font-size: 0.75rem; background: var(--bg-card-subtle); padding: 3px 8px; border-radius: 6px; margin-left: 8px;">MySQL 8.0 Transaction Log</span>
+                            </h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">
+                                Audit customer bookings, plate numbers, assigned bays, add-on spa packages, and settlement totals.
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div class="sync-status-badge">
+                                <span class="status-dot-green"></span>
+                                <span>Live Synced with MySQL 8.0</span>
+                                <span id="mgr-res-sync-time" style="color: var(--text-muted); font-size: 0.72rem; font-weight: 500;">• Just now</span>
+                            </div>
+                            <button type="button" id="btn-sync-reservations-sub" onclick="loadManagerReservationsTable(true)" class="btn-table-action btn-table-available" style="padding: 6px 14px; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 4px;">
+                                <span id="btn-sync-res-sub-icon">🔄</span> <span>Sync Data Now</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Res Code</th>
+                                    <th>Sync Time</th>
+                                    <th>License Plate</th>
+                                    <th>Driver Name</th>
+                                    <th>Assigned Bay</th>
+                                    <th>Services</th>
+                                    <th>Total Billed</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manager-reservations-tbody">
+                                <!-- Populated dynamically by manager-console.js with live sync data -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Live Operations & Security Telemetry Audit Feed (Replacing raw code box) -->
+                <div class="admin-card-section">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3 style="font-size: 1.15rem; color: var(--plum-deep); margin: 0;">
+                                <span>🛡️ SafeZone Live Operations &amp; Security Audit Telemetry</span>
+                            </h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">
+                                Real-time heartbeat stream of parking sensors, gate barrier lifters, and automated Fastag transactions.
+                            </p>
+                        </div>
+                        <div class="sync-status-badge">
+                            <span class="status-dot-green"></span>
+                            <span>All 21 Sensors Active 🟢</span>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostics Grid -->
+                    <div class="diagnostic-grid">
+                        <div class="diagnostic-card">
+                            <div style="font-size: 1.5rem;">🗄️</div>
+                            <div>
+                                <h5>MySQL 8.0 Database</h5>
+                                <p>🟢 CONNECTED (Port 3306 / smart_parking_db)</p>
+                            </div>
+                        </div>
+                        <div class="diagnostic-card">
+                            <div style="font-size: 1.5rem;">📷</div>
+                            <div>
+                                <h5>ANPR Smart Cameras</h5>
+                                <p>🟢 Gate A &amp; Gate B Active (98.4% OCR)</p>
+                            </div>
+                        </div>
+                        <div class="diagnostic-card">
+                            <div style="font-size: 1.5rem;">⚡</div>
+                            <div>
+                                <h5>Ultrasonic Sensor Grid</h5>
+                                <p>🟢 21/21 Micro-Sensors Polling (10ms)</p>
+                            </div>
+                        </div>
+                        <div class="diagnostic-card">
+                            <div style="font-size: 1.5rem;">💳</div>
+                            <div>
+                                <h5>Payment Settlement</h5>
+                                <p>🟢 Fastag &amp; UPI Bridge Operational</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Event Audit Feed List -->
+                    <div class="audit-feed-list">
+                        <div class="audit-feed-item">
+                            <div class="audit-feed-meta">
+                                <span style="font-size: 1.1rem;">🚗</span>
+                                <div>
+                                    <strong style="color: var(--plum-deep);">Plate MH-12-EV-9999</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;"> — Gate A Optical Plate Match Verified • Servo Barrier Lifted • Ceramic Auto-Spa Initiated</span>
+                                </div>
+                            </div>
+                            <span class="audit-feed-time">LIVE • 12:15 AM</span>
+                        </div>
+                        <div class="audit-feed-item">
+                            <div class="audit-feed-meta">
+                                <span style="font-size: 1.1rem;">🔒</span>
+                                <div>
+                                    <strong style="color: var(--plum-deep);">Bay A-01 (SafeZone Elevator)</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;"> — Locked for Plate MH-14-AB-3421 (Nearest-Bay Best-Fit Algorithmic Allocation: 8m)</span>
+                                </div>
+                            </div>
+                            <span class="audit-feed-time">LIVE • 12:12 AM</span>
+                        </div>
+                        <div class="audit-feed-item">
+                            <div class="audit-feed-meta">
+                                <span style="font-size: 1.1rem;">💳</span>
+                                <div>
+                                    <strong style="color: var(--plum-deep);">Unified Digital Settlement</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;"> — Auto-Debit Cleared (₹70.80) via Fastag &amp; Apple Pay Bridge • 256-Bit SSL Encrypted</span>
+                                </div>
+                            </div>
+                            <span class="audit-feed-time">LIVE • 12:08 AM</span>
+                        </div>
+                        <div class="audit-feed-item">
+                            <div class="audit-feed-meta">
+                                <span style="font-size: 1.1rem;">🛡️</span>
+                                <div>
+                                    <strong style="color: var(--plum-deep);">SafeZone Glass Elevator Corridor</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;"> — 24/7 CCTV &amp; High-Lumen Illumination Patrol Confirmed: Level 1 &amp; Level 2 Secure</span>
+                                </div>
+                            </div>
+                            <span class="audit-feed-time">LIVE • 12:00 AM</span>
+                        </div>
+                    </div>
+                </div>
+                </div> <!-- End manager-console-content -->
+            </section>
+
+        </div>
+
+        <!-- ===================================================================
+             LUXURY MULTI-COLUMN AESTHETIC FOOTER (Deep Plum #602437)
+             =================================================================== -->
+        <footer class="app-footer">
+            <div class="footer-top-container">
+                <!-- Column 1: Brand & Philosophy -->
+                <div class="footer-brand-col">
+                    <h3>
+                        <span>🌸</span>
+                        <span>Velvet Park &amp; Auto-Spa</span>
+                    </h3>
+                    <p>
+                        Metropolitan Terminal's premier smart reservation parking ecosystem seamlessly integrated with bespoke vehicle wellness, automated ANPR barrier access, and certified SafeZone protection.
+                    </p>
+                    <div class="footer-telemetry-badge">
+                        <span class="status-dot-green"></span>
+                        <span>All 4 Gates &amp; 21 SafeZone Bays Active</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Portal Links -->
+                <div class="footer-col">
+                    <h4>Direct Portals</h4>
+                    <ul class="footer-links-list">
+                        <li><a onclick="switchTab('overview-tab')"><span>✦</span> System Overview</a></li>
+                        <li><a onclick="switchTab('booking-tab')"><span>✦</span> Book Spot &amp; Spa</a></li>
+                        <li><a onclick="switchTab('map-tab')"><span>✦</span> SafeZone Floor Map</a></li>
+                        <li><a onclick="switchTab('gate-tab')"><span>✦</span> Smart Gate &amp; ANPR</a></li>
+                        <li><a onclick="switchTab('studio-tab')"><span>✦</span> Luxe Car Studio</a></li>
+                        <li><a onclick="switchTab('manager-tab')"><span>✦</span> Manager Console</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: SafeZone Security Pillars -->
+                <div class="footer-col">
+                    <h4>SafeZone Assurance</h4>
+                    <div class="footer-safezone-perks">
+                        <div class="footer-perk-item">
+                            <span>🛡️</span>
+                            <span>24/7 Ultra-HD Optical CCTV &amp; High-Lumen Corridor Illumination</span>
+                        </div>
+                        <div class="footer-perk-item">
+                            <span>🛗</span>
+                            <span>Direct Zero-Delay Glass Elevator to Terminal Concierge</span>
+                        </div>
+                        <div class="footer-perk-item">
+                            <span>⚡</span>
+                            <span>Nearest-Bay Best-Fit Algorithmic Bay Allocation</span>
+                        </div>
+                        <div class="footer-perk-item">
+                            <span>📷</span>
+                            <span>Instant Optical License Plate Recognition (ANPR)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Payments & VIP Pass Preview -->
+                <div class="footer-col">
+                    <h4>Settlement &amp; Passes</h4>
+                    <div class="footer-payments-wrap">
+                        <span class="pay-badge">💳 Fastag</span>
+                        <span class="pay-badge"> Apple Pay</span>
+                        <span class="pay-badge">G-Pay</span>
+                        <span class="pay-badge">Visa VIP</span>
+                        <span class="pay-badge">Mastercard</span>
+                        <span class="pay-badge">UPI Instant</span>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #FFCAD4; margin-bottom: 12px;">
+                        Have an existing reservation? View your pass anytime:
+                    </p>
+                    <button type="button" onclick="openTicketModal()" class="footer-ticket-preview-btn">
+                        <span>🎫</span>
+                        <span>View My VIP Digital Pass</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Sub-Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    © 2026 Velvet Park &amp; Auto-Spa System • Designed with ❤️ &amp; Luxe Aesthetic
+                </div>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <span>🔒 Encrypted 256-Bit SSL</span>
+                    <span>•</span>
+                    <span>SafeZone ISO 27001</span>
+                    <span>•</span>
+                    <a href="mailto:concierge@velvetpark.com">concierge@velvetpark.com</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODAL: DIGITAL TICKET & QR BOARDING PASS (Ultra-Aesthetic & Centered) -->
+<div id="ticket-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('ticket-modal')">
+    <div class="ticket-pass modal-animate" onclick="event.stopPropagation()">
+        <!-- Close Button -->
+        <button class="ticket-close-btn" onclick="closeModal('ticket-modal')" title="Close Pass">✕</button>
+
+        <!-- Header Ribbon & Title -->
+        <div class="ticket-header-ribbon">
+            <span>🌸</span>
+            <span>SAFEZONE PRIORITY PASS • VERIFIED</span>
+        </div>
+        <h2 class="ticket-title">VIP Digital Parking &amp; Spa Pass</h2>
+        <p class="ticket-sub">Velvet Park &amp; Auto-Spa Concierge • Level 1</p>
+
+        <!-- QR Code Container (Always crisp, never broken) -->
+        <div class="ticket-qr-container">
+            <div class="ticket-qr-box">
+                <img id="ticket-qr-image" src="/images/default-qr-pass.svg" alt="Verified VIP Pass QR Code" onerror="this.src='/images/default-qr-pass.svg'">
+            </div>
+            <div class="qr-scan-badge">
+                SCAN AT GATE BARRIER FOR AUTO CHECK-IN
+            </div>
+        </div>
+
+        <!-- Perforated Tear Line -->
+        <div class="ticket-divider-line"></div>
+
+        <!-- Structured Details Grid -->
+        <div class="ticket-details-grid">
+            <div class="ticket-card-cell">
+                <h6>Reservation Code</h6>
+                <p id="ticket-code" style="font-family: var(--font-mono); color: var(--plum-deep);">RES-782419</p>
+            </div>
+            <div class="ticket-card-cell">
+                <h6>Vehicle Plate</h6>
+                <p><span id="ticket-plate" class="ticket-plate-badge">MH-12-AB-1234</span></p>
+            </div>
+            <div class="ticket-card-cell">
+                <h6>Assigned Bay</h6>
+                <p><span id="ticket-slot" class="ticket-bay-badge">Bay A-01 (Elevator)</span></p>
+            </div>
+            <div class="ticket-card-cell">
+                <h6>Designated Gate</h6>
+                <p id="ticket-gate">Gate A • Level 1</p>
+            </div>
+            <div class="ticket-card-cell">
+                <h6>Stay Validity</h6>
+                <p id="ticket-duration">Guaranteed Reserved</p>
+            </div>
+            <div class="ticket-card-cell">
+                <h6>Estimated Total</h6>
+                <p id="ticket-total" class="ticket-total-val">₹18.99</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="ticket-actions-row">
+            <button onclick="window.print()" class="btn-reserve-raspberry" style="flex: 2; margin-top: 0; padding: 12px 18px; font-size: 0.88rem;">
+                <span>🖨️ Print / Save VIP Pass</span>
+            </button>
+            <button onclick="closeModal('ticket-modal')" class="btn-secondary-blush" style="flex: 1; margin-top: 0; padding: 12px 14px; font-size: 0.88rem;">
+                <span>Done</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: OFFICIAL LUXE INVOICE & TAX SETTLEMENT BILL -->
+<div id="invoice-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('invoice-modal')">
+    <div class="invoice-container modal-animate" onclick="event.stopPropagation()">
+        <!-- Close Button -->
+        <button type="button" class="invoice-close-btn" onclick="closeModal('invoice-modal')" title="Close Invoice">✕</button>
+
+        <!-- Top Header Ribbon -->
+        <div class="invoice-header">
+            <div class="invoice-brand-badge">
+                <span class="invoice-logo-icon">🌸</span>
+                <div>
+                    <h3 class="invoice-brand-title">VELVET PARK &amp; AUTO-SPA</h3>
+                    <p class="invoice-brand-subtitle">Executive Concierge &amp; SafeZone Mobility Terminal</p>
+                </div>
+            </div>
+            <div class="invoice-meta-right">
+                <div class="invoice-tag">OFFICIAL TAX INVOICE</div>
+                <div class="invoice-num-text" id="inv-code">INV-2026-RES-000000</div>
+                <div class="invoice-date-text" id="inv-date">Issued: Today • 12:00 AM</div>
+            </div>
+        </div>
+
+        <!-- Perforated Line Accent -->
+        <div class="invoice-tear-line"></div>
+
+        <!-- Driver Profile & Parking Bay Allocation Cards -->
+        <div class="invoice-info-grid">
+            <div class="invoice-info-card">
+                <div class="invoice-info-header">
+                    <span>👤</span>
+                    <h4>BILLED TO (GUEST PROFILE)</h4>
+                </div>
+                <div class="invoice-info-body">
+                    <p class="invoice-guest-name" id="inv-driver-name">Executive Guest</p>
+                    <p class="invoice-detail-line"><span>Phone:</span> <strong id="inv-driver-phone">+91 98765 43210</strong></p>
+                    <p class="invoice-detail-line"><span>Email:</span> <strong id="inv-driver-email">guest@velvetpark.com</strong></p>
+                    <p class="invoice-detail-line"><span>VIP Status:</span> <strong style="color: var(--berry-rose);">SafeZone Concierge Priority</strong></p>
+                </div>
+            </div>
+
+            <div class="invoice-info-card">
+                <div class="invoice-info-header">
+                    <span>🚗</span>
+                    <h4>VEHICLE &amp; ALLOCATION</h4>
+                </div>
+                <div class="invoice-info-body">
+                    <p class="invoice-detail-line">
+                        <span>License Plate:</span>
+                        <span id="inv-plate-badge" class="ticket-plate-badge" style="font-size: 0.95rem;">MH-14-AB-3421</span>
+                    </p>
+                    <p class="invoice-detail-line"><span>Vehicle Type:</span> <strong id="inv-vehicle-type">Luxury Sedan</strong></p>
+                    <p class="invoice-detail-line"><span>Allocated Bay:</span> <strong id="inv-assigned-bay" style="color: #059669;">Bay A-01</strong></p>
+                    <p class="invoice-detail-line"><span>Terminal Gate:</span> <strong id="inv-gate-entry">Gate A (Optical ANPR Validated)</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Itemized Ledger / Billing Breakdown Table -->
+        <div class="invoice-ledger-wrap">
+            <div class="invoice-ledger-title">
+                <span style="font-size: 0.92rem; font-weight: 800; color: var(--plum-deep); display: inline-flex; align-items: center; gap: 6px;">
+                    📋 Itemized Settlement Ledger
+                </span>
+                <span id="inv-status-pill" class="status-pill status-pill-available">PAID &amp; CLEARED 🟢</span>
+            </div>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width: 44%;">Service / Amenity Description</th>
+                        <th style="width: 26%;">Category &amp; Specs</th>
+                        <th style="width: 15%; text-align: right;">Unit Rate</th>
+                        <th style="width: 15%; text-align: right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="inv-items-tbody">
+                    <!-- Populated dynamically by openReservationBill() -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Settlement Financial Breakdown Summary -->
+        <div class="invoice-totals-wrapper">
+            <div class="invoice-payment-method-box">
+                <div style="font-size: 0.8rem; font-weight: 800; color: var(--plum-deep); text-transform: uppercase; margin-bottom: 6px;">
+                    💳 Settlement Bridge Clearance
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
+                    <span class="pay-badge" style="background: #FFF0F3; border: 1px solid var(--border-blush); color: var(--berry-rose); font-weight: 800;">Fastag Auto-Debit</span>
+                    <span class="pay-badge" style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-weight: 800;">Instant Clearance</span>
+                </div>
+                <p style="font-size: 0.72rem; color: var(--text-muted); margin: 0; line-height: 1.45;">
+                    🔒 256-Bit SSL Encrypted Settlement. Automated barrier lifting verified upon ANPR entry. SafeZone ISO 27001 Protocol.
+                </p>
+            </div>
+
+            <div class="invoice-summary-box">
+                <div class="invoice-sum-row">
+                    <span>Parking Reservation Base:</span>
+                    <span id="inv-parking-fee">₹12.00</span>
+                </div>
+                <div class="invoice-sum-row">
+                    <span>Luxe Auto-Spa &amp; Studio:</span>
+                    <span id="inv-services-fee">₹48.00</span>
+                </div>
+                <div class="invoice-sum-row">
+                    <span>SafeZone Concierge Surcharge:</span>
+                    <span style="color: #059669; font-weight: 700;">₹0.00 (VIP Free)</span>
+                </div>
+                <div class="invoice-sum-row">
+                    <span>Applicable GST / Tax (18%):</span>
+                    <span id="inv-tax-amount">₹10.80</span>
+                </div>
+                <div class="invoice-total-divider"></div>
+                <div class="invoice-grand-total-row">
+                    <span>Total Settled (INR):</span>
+                    <span id="inv-grand-total" class="invoice-grand-total-val">₹70.80</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="invoice-actions-footer">
+            <button type="button" onclick="window.print()" class="btn-reserve-raspberry" style="flex: 2; margin-top: 0; padding: 12px 20px; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>🖨️ Print / Download Official Bill</span>
+            </button>
+            <button type="button" onclick="closeModal('invoice-modal')" class="btn-secondary-blush" style="flex: 1; margin-top: 0; padding: 12px 16px; font-size: 0.88rem;">
+                <span>Close</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Client Scripts (v2.6 Cache Busting for Instant Live MySQL Sync & Lock Loading) -->
+<script src="/js/app.js?v=2.6"></script>
+<script src="/js/booking-wizard.js?v=2.6"></script>
+<script src="/js/gate-simulator.js?v=2.6"></script>
+<script src="/js/spa-experience.js?v=2.6"></script>
+<script src="/js/manager-console.js?v=2.6"></script>
+
+</body>
+</html>

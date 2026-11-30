@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ceramicLilac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+    <filter id="diamondSparkle">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="260" rx="20" fill="#150f28"/>
+  <circle cx="200" cy="120" r="80" fill="#a855f7" opacity="0.2" filter="url(#diamondSparkle)"/>
+
+  <!-- Diamond Star Mirror Shimmer -->
+  <polygon points="200,55 216,102 265,118 216,134 200,182 184,134 135,118 184,102" fill="url(#ceramicLilac)" filter="url(#diamondSparkle)"/>
+  <!-- Accompanying mini stars -->
+  <polygon points="280,68 285,86 303,91 285,96 280,114 275,96 257,91 275,86" fill="#fde047" filter="url(#diamondSparkle)"/>
+  <polygon points="120,135 124,148 137,152 124,156 120,169 116,156 103,152 116,148" fill="#fda4af" filter="url(#diamondSparkle)"/>
+
+  <!-- Crystal Ring -->
+  <circle cx="200" cy="118" r="32" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+
+  <text x="200" y="225" text-anchor="middle" fill="#d8b4fe" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800" letter-spacing="1">CERAMIC MIRROR GLOSS &amp; INTERIOR STEAM</text>
+</svg>
